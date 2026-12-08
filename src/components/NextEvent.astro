@@ -1,0 +1,44 @@
+---
+const withBase = (path: string) => {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+  return `${base}${path.replace(/^\/+/, "")}`;
+};
+---
+
+<section class="section" aria-labelledby="next-event-title">
+  <div class="wrap">
+    <article class="card next-event">
+      <div class="next-event-body">
+        <p class="eyebrow">Next event</p>
+        <div class="next-event-title">
+          <h2 id="next-event-title">Founder Weekend</h2>
+          <span class="pill">Lake Bunyonyi</span>
+        </div>
+        <p class="next-event-text">26 to 28 December 2026. Two days on the water, then a Demo Night Dinner for founders with live products.</p>
+        <div><a class="btn btn-dark" href={withBase("events/")}>All events ↗</a></div>
+      </div>
+      <div class="next-event-photo">
+        <img src={withBase("images/bunyonyi.jpg")} alt="Lake Bunyonyi" width="1600" height="1067" loading="lazy" />
+      </div>
+    </article>
+  </div>
+</section>
+
+<style is:global>
+  .next-event { display: flex; overflow: hidden; }
+  .next-event-body { flex: 1; min-width: 0; padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .next-event-title { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  .next-event-title h2 { margin: 0; font-weight: 500; font-size: 28px; line-height: 1.2; color: var(--fg); }
+  .next-event-text { margin: 0; font-size: 16px; line-height: 1.65; color: var(--body); }
+  .next-event-photo { position: relative; width: 400px; flex-shrink: 0; min-height: 260px; }
+  .next-event-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+  @media (max-width: 900px) {
+    .next-event { flex-direction: column-reverse; }
+    .next-event-photo { width: 100%; height: 220px; min-height: 0; }
+  }
+  @media (max-width: 640px) {
+    .next-event-body { padding: 24px 20px; }
+    .next-event-title h2 { font-size: 24px; }
+    .next-event .btn { width: 100%; }
+  }
+</style>
