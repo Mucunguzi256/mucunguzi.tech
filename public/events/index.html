@@ -7,6 +7,15 @@
 <meta name="description" content="Small rooms, real products, good conversation. Weekends by the water, demo dinners and builder residencies, hosted by Mucunguzi Moses.">
 <link rel="canonical" href="https://mucunguzi.tech/events/">
 <link rel="icon" type="image/png" href="/Mucu1.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mucunguzi.tech/events/">
+<meta property="og:title" content="Events | mucunguzi.tech">
+<meta property="og:description" content="Small rooms, real products, good conversation. Weekends by the water, demo dinners and builder residencies, hosted by Mucunguzi Moses.">
+<meta property="og:image" content="https://mucunguzi.tech/images/bunyonyi.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="og:image:alt" content="Lake Bunyonyi">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -132,8 +141,6 @@
   .actions { display: flex; align-items: center; gap: 12px; }
   .actions .btn-ghost { padding: 12px 18px; }
   .feature-photo { position: relative; width: 360px; flex-shrink: 0; min-height: 240px; }
-  /* Dark placeholder until images/bunyonyi.jpg is added */
-  .photo-placeholder { background-color: #1A2124; }
   .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 
   /* Dotted dither band */
@@ -160,25 +167,11 @@
   .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .photo-slot { height: 220px; border-radius: 10px; border: 2px dotted var(--dots); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); text-align: center; padding: 8px; }
 
-  /* Newsletter */
-  .newsletter { padding-bottom: 64px !important; }
-  .newsletter-card { padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
-  .newsletter-copy { display: flex; flex-direction: column; gap: 10px; }
-  .newsletter-copy h2 { font-weight: 500; font-size: 28px; line-height: 1.2; }
-  .newsletter-copy p { font-size: 15px; color: var(--muted); }
-  .newsletter-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .field {
-    box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--input-line);
-    background: transparent; color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
-  }
-  .field::placeholder { color: var(--muted); opacity: 1; }
-  .field:focus-visible { border-color: var(--accent); }
-  .field-name { width: 220px; }
-  .field-email { width: 260px; }
-
   /* Footer */
   .site-footer { border-top: 1px solid var(--line); }
   .site-footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-person { display: flex; align-items: center; gap: 14px; }
+  .avatar { border-radius: 50%; border: 2px solid #4ADE80; object-fit: cover; object-position: 50% 22%; flex-shrink: 0; }
   .footer-id { display: flex; flex-direction: column; gap: 8px; }
   .footer-name { font-weight: 500; font-size: 15px; }
   .footer-role { font-size: 14px; color: var(--muted); }
@@ -226,9 +219,6 @@
     .chip { padding: 12px 18px; font-size: 15px; }
     .photo-grid { gap: 12px; }
     .photo-slot { height: 120px; }
-    .newsletter-card { padding: 24px 20px; }
-    .newsletter-form { width: 100%; flex-direction: column; align-items: stretch; }
-    .field-name, .field-email { width: 100%; }
     .social { gap: 20px; }
   }
 </style>
@@ -238,13 +228,12 @@
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Mucu Events</a>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Mucunguzi Moses</span>
     <nav aria-label="Events">
       <ul class="nav-links">
         <li><a href="/events/" aria-current="page">Events</a></li>
         <li><a href="#venues">Venues</a></li>
         <li><a href="/">About</a></li>
-        <li><a href="#newsletter">Newsletter</a></li>
       </ul>
     </nav>
   </div>
@@ -257,10 +246,11 @@
         <p class="eyebrow">Tech events · Africa</p>
         <h1 id="hero-title">Building the <span class="accent-word">founder</span> community across Africa.</h1>
         <p class="hero-lede">Small rooms, real products, good conversation. Weekends by the water, demo dinners and builder residencies, hosted by Mucunguzi Moses.</p>
+        <!-- Hidden until their links exist:
         <div class="hero-actions">
           <a class="btn btn-light" href="#">Join next event ↗</a>
           <a class="btn btn-ghost" href="#">Builder Residency 2027 ↗</a>
-        </div>
+        </div> -->
       </div>
 <pre class="ascii" aria-hidden="true">
 
@@ -326,13 +316,11 @@
             </ul>
             <div class="actions">
               <a class="btn btn-ghost" href="/events/founder-weekend/">Details<span class="visually-hidden"> about Founder Weekend</span></a>
-              <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a>
+              <!-- Hidden until the Luma link exists: <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a> -->
             </div>
           </div>
         </div>
-        <!-- Replace this placeholder with the photo once /images/bunyonyi.jpg is added:
-             <div class="feature-photo"><img src="/images/bunyonyi.jpg" alt="Lake Bunyonyi"></div> -->
-        <div class="feature-photo photo-placeholder" aria-hidden="true"></div>
+        <div class="feature-photo"><img src="/images/bunyonyi.jpg" alt="Lake Bunyonyi" width="1600" height="1067" loading="lazy"></div>
       </article>
     </div>
   </section>
@@ -362,7 +350,7 @@
           </div>
           <div class="actions">
             <a class="btn btn-ghost" href="/events/founder-weekend/">Details<span class="visually-hidden"> about Founder Weekend</span></a>
-            <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a>
+            <!-- Hidden until the Luma link exists: <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a> -->
           </div>
         </li>
         <li class="card event-row">
@@ -370,10 +358,11 @@
             <div class="event-title"><h3>Builder Residency</h3><span class="pill">Dates to be announced</span></div>
             <p class="event-row-sub">June 2027 · Before AFCON</p>
           </div>
+          <!-- Hidden until their links exist:
           <div class="actions">
             <a class="btn btn-ghost" href="#">Details<span class="visually-hidden"> about Builder Residency</span></a>
             <a class="btn btn-dark" href="#">Get notified<span class="visually-hidden"> about Builder Residency</span> ↗</a>
-          </div>
+          </div> -->
         </li>
       </ul>
     </div>
@@ -400,45 +389,31 @@
             <div class="event-title"><h3>n8n Meetup Kampala #1</h3><span class="pill">Kampala</span></div>
             <p class="event-row-sub">17 October 2026 · Workflow automation meetup</p>
           </div>
+          <!-- Hidden until the link exists:
           <div class="actions">
             <a class="btn btn-ghost" href="#">Details<span class="visually-hidden"> about n8n Meetup Kampala #1</span></a>
-          </div>
+          </div> -->
         </li>
       </ul>
     </div>
   </section>
 
-  <section id="newsletter" class="section newsletter" aria-labelledby="newsletter-title">
-    <div class="wrap">
-      <div class="card newsletter-card">
-        <div class="newsletter-copy">
-          <h2 id="newsletter-title">Stay in the <span class="accent-word">loop</span></h2>
-          <p>One email when an event opens. Nothing else.</p>
-        </div>
-        <!-- TODO: newsletter sign-up action is not connected yet (see PR "Still needed"). -->
-        <form class="newsletter-form" action="#" id="newsletter-form">
-          <label class="visually-hidden" for="nl-name">Your name</label>
-          <input class="field field-name" id="nl-name" name="name" type="text" autocomplete="name" placeholder="Your name">
-          <label class="visually-hidden" for="nl-email">Your email</label>
-          <input class="field field-email" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-          <button class="btn btn-light" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
+  <!-- Newsletter card removed until a sign-up service is connected. -->
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-id">
-      <p class="footer-name">Mucunguzi Moses</p>
-      <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
+    <div class="footer-person">
+      <img class="avatar" src="/images/mucu.jpg" alt="Photo of Mucunguzi Moses" width="48" height="48" loading="lazy">
+      <div class="footer-id">
+        <p class="footer-name">Mucunguzi Moses</p>
+        <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
+      </div>
     </div>
     <ul class="social">
-      <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">X</a></li>
-      <li><a href="#">YouTube</a></li>
-      <li><a href="#">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/mucunguzi-moses-8bb299171/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://x.com/Mucu256" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a href="mailto:moemucu@gmail.com">Email</a></li>
     </ul>
   </div>
 </footer>
@@ -476,8 +451,6 @@
     timer = setInterval(tick, 1000);
   })();
 
-  // Newsletter: no sign-up service is connected yet, so don't submit anywhere.
-  document.getElementById('newsletter-form').addEventListener('submit', function (e) { e.preventDefault(); });
 </script>
 </body>
 </html>

@@ -7,6 +7,15 @@
 <meta name="description" content="Founder Weekend at Lake Bunyonyi, 26–28 December 2026. Two days on the water. One night of live product demos.">
 <link rel="canonical" href="https://mucunguzi.tech/events/founder-weekend/">
 <link rel="icon" type="image/png" href="/Mucu1.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mucunguzi.tech/events/founder-weekend/">
+<meta property="og:title" content="Founder Weekend | Events | mucunguzi.tech">
+<meta property="og:description" content="Founder Weekend at Lake Bunyonyi, 26–28 December 2026. Two days on the water. One night of live product demos.">
+<meta property="og:image" content="https://mucunguzi.tech/images/bunyonyi.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="og:image:alt" content="Lake Bunyonyi">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -90,8 +99,6 @@
   .block { display: flex; flex-direction: column; gap: 16px; }
 
   .photo { position: relative; height: 340px; border-radius: 10px; overflow: hidden; }
-  /* Dark placeholder until images/bunyonyi.jpg is added */
-  .photo-placeholder { background-color: #1A2124; }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 
   .schedule { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -121,7 +128,10 @@
   .btn-rsvp:hover { background: #DDE5E5; }
   .where { display: flex; flex-direction: column; gap: 14px; font-size: 15px; color: var(--fg-3); }
   .where ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .host { display: flex; flex-direction: column; gap: 6px; }
+  .host { display: flex; flex-direction: column; gap: 14px; }
+  .avatar { border-radius: 50%; border: 2px solid #4ADE80; object-fit: cover; object-position: 50% 22%; flex-shrink: 0; }
+  .host-row { display: flex; align-items: center; gap: 16px; }
+  .host-text { display: flex; flex-direction: column; gap: 6px; }
   .host-name { font-weight: 500; font-size: 17px; }
   .host-role { font-size: 14px; color: var(--muted); }
 
@@ -167,13 +177,12 @@
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Mucu Events</a>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Mucunguzi Moses</span>
     <nav aria-label="Events">
       <ul class="nav-links">
         <li><a href="/events/">Events</a></li>
         <li><a href="/events/#venues">Venues</a></li>
         <li><a href="/">About</a></li>
-        <li><a href="/events/#newsletter">Newsletter</a></li>
       </ul>
     </nav>
   </div>
@@ -199,9 +208,7 @@
   <div class="layout">
     <div class="wrap">
       <div class="main-col">
-        <!-- Replace this placeholder with the photo once /images/bunyonyi.jpg is added:
-             <div class="photo"><img src="/images/bunyonyi.jpg" alt="Lake Bunyonyi"></div> -->
-        <div class="photo photo-placeholder" aria-hidden="true"></div>
+        <div class="photo"><img src="/images/bunyonyi.jpg" alt="Lake Bunyonyi" width="1600" height="1067"></div>
 
         <section class="block" aria-labelledby="about-title">
           <h2 id="about-title" class="section-title">About</h2>
@@ -243,7 +250,7 @@
               <p>Your seat at the Demo Night Dinner, 28 Dec, 7pm.</p>
             </li>
           </ul>
-          <a class="btn-rsvp" href="#">RSVP on Luma ↗</a>
+          <!-- Hidden until the Luma link exists: <a class="btn-rsvp" href="#">RSVP on Luma ↗</a> -->
         </section>
 
         <section class="card where" aria-labelledby="where-title">
@@ -257,8 +264,13 @@
 
         <section class="card host" aria-labelledby="host-title">
           <h2 id="host-title" class="label">Hosted by</h2>
-          <p class="host-name">Mucunguzi Moses</p>
-          <p class="host-role">Founder &amp; Youth Leader</p>
+          <div class="host-row">
+            <img class="avatar" src="/images/mucu.jpg" alt="Photo of Mucunguzi Moses" width="64" height="64">
+            <div class="host-text">
+              <p class="host-name">Mucunguzi Moses</p>
+              <p class="host-role">Founder &amp; Youth Leader</p>
+            </div>
+          </div>
         </section>
       </aside>
     </div>
@@ -272,10 +284,9 @@
       <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
     </div>
     <ul class="social">
-      <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">X</a></li>
-      <li><a href="#">YouTube</a></li>
-      <li><a href="#">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/mucunguzi-moses-8bb299171/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://x.com/Mucu256" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a href="mailto:moemucu@gmail.com">Email</a></li>
     </ul>
   </div>
 </footer>
