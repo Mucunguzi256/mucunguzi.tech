@@ -167,22 +167,6 @@
   .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .photo-slot { height: 220px; border-radius: 10px; border: 2px dotted var(--dots); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); text-align: center; padding: 8px; }
 
-  /* Newsletter */
-  .newsletter { padding-bottom: 64px !important; }
-  .newsletter-card { padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
-  .newsletter-copy { display: flex; flex-direction: column; gap: 10px; }
-  .newsletter-copy h2 { font-weight: 500; font-size: 28px; line-height: 1.2; }
-  .newsletter-copy p { font-size: 15px; color: var(--muted); }
-  .newsletter-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .field {
-    box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--input-line);
-    background: transparent; color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
-  }
-  .field::placeholder { color: var(--muted); opacity: 1; }
-  .field:focus-visible { border-color: var(--accent); }
-  .field-name { width: 220px; }
-  .field-email { width: 260px; }
-
   /* Footer */
   .site-footer { border-top: 1px solid var(--line); }
   .site-footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -235,9 +219,6 @@
     .chip { padding: 12px 18px; font-size: 15px; }
     .photo-grid { gap: 12px; }
     .photo-slot { height: 120px; }
-    .newsletter-card { padding: 24px 20px; }
-    .newsletter-form { width: 100%; flex-direction: column; align-items: stretch; }
-    .field-name, .field-email { width: 100%; }
     .social { gap: 20px; }
   }
 </style>
@@ -253,7 +234,6 @@
         <li><a href="/events/" aria-current="page">Events</a></li>
         <li><a href="#venues">Venues</a></li>
         <li><a href="/">About</a></li>
-        <li><a href="#newsletter">Newsletter</a></li>
       </ul>
     </nav>
   </div>
@@ -415,24 +395,7 @@
     </div>
   </section>
 
-  <section id="newsletter" class="section newsletter" aria-labelledby="newsletter-title">
-    <div class="wrap">
-      <div class="card newsletter-card">
-        <div class="newsletter-copy">
-          <h2 id="newsletter-title">Stay in the <span class="accent-word">loop</span></h2>
-          <p>One email when an event opens. Nothing else.</p>
-        </div>
-        <!-- TODO: newsletter sign-up action is not connected yet (see PR "Still needed"). -->
-        <form class="newsletter-form" action="#" id="newsletter-form">
-          <label class="visually-hidden" for="nl-name">Your name</label>
-          <input class="field field-name" id="nl-name" name="name" type="text" autocomplete="name" placeholder="Your name">
-          <label class="visually-hidden" for="nl-email">Your email</label>
-          <input class="field field-email" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-          <button class="btn btn-light" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
+  <!-- Newsletter card removed until a sign-up service is connected. -->
 </main>
 
 <footer class="site-footer">
@@ -486,8 +449,6 @@
     timer = setInterval(tick, 1000);
   })();
 
-  // Newsletter: no sign-up service is connected yet, so don't submit anywhere.
-  document.getElementById('newsletter-form').addEventListener('submit', function (e) { e.preventDefault(); });
 </script>
 </body>
 </html>
