@@ -1,0 +1,30 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section class="section" aria-labelledby="community-title">
+  <div class="wrap">
+    <h2 id="community-title" class="section-title">Community and leadership</h2>
+    <div class="community">
+      {siteConfig.community.map((c) => (
+        <div class="card community-card">
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .community { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .community-card { padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .community-card h3 { margin: 0; font-weight: 500; font-size: 18px; color: var(--fg); }
+  .community-card p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--body); }
+  @media (max-width: 900px) {
+    .community { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .community-card { padding: 20px; }
+  }
+</style>
