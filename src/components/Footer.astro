@@ -1,7 +1,42 @@
 ---
 import { siteConfig } from "../config";
+
+const { social } = siteConfig;
+const links = [
+  social.github && { label: "GitHub", href: social.github, external: true },
+  social.linkedin && { label: "LinkedIn", href: social.linkedin, external: true },
+  social.twitter && { label: "X", href: social.twitter, external: true },
+  social.email && { label: "Email", href: `mailto:${social.email}`, external: false },
+].filter(Boolean) as { label: string; href: string; external: boolean }[];
 ---
 
-<footer style="padding: var(--space-6); text-align: center; border-top: 1px solid var(--border); font-size: var(--text-sm); color: var(--fg-3); font-family: var(--font-mono);">
-  &copy; {new Date().getFullYear()} {siteConfig.name}
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-id">
+      <p class="footer-name">{siteConfig.name}</p>
+      <p class="footer-line">&copy; {new Date().getFullYear()} · {siteConfig.footerLine}</p>
+    </div>
+    <ul class="footer-social">
+      {links.map((l) => (
+        <li>
+          {l.external
+            ? <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+            : <a href={l.href}>{l.label}</a>}
+        </li>
+      ))}
+    </ul>
+  </div>
 </footer>
+
+<style is:global>
+  .site-footer { border-top: 1px solid var(--line); }
+  .footer-inner { padding-top: 40px; padding-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-id { display: flex; flex-direction: column; gap: 8px; }
+  .footer-name { margin: 0; font-weight: 500; font-size: 15px; color: var(--fg); }
+  .footer-line { margin: 0; font-size: 14px; color: var(--muted); }
+  .footer-social { display: flex; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 14px; color: var(--fg-3); }
+  .footer-social a:hover { color: var(--fg); }
+  @media (max-width: 640px) {
+    .footer-social { gap: 20px; }
+  }
+</style>
