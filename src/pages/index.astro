@@ -6,11 +6,12 @@ import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
-import Education from "../components/Education.astro";
+import Community from "../components/Community.astro";
 import Publications from "../components/Publications.astro";
+import Education from "../components/Education.astro";
+import NextEvent from "../components/NextEvent.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
-import ScrollReveal from "../components/ScrollReveal.astro";
 
 const withBase = (path: string) => {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -50,12 +51,10 @@ const jsonLd = {
     <link rel="icon" type="image/png" href={faviconSrc} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Fonts: Satoshi (Fontshare) + JetBrains Mono (Google Fonts) -->
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <!-- Fonts: IBM Plex Sans, IBM Plex Mono, Instrument Serif (same as the Events pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -77,20 +76,22 @@ const jsonLd = {
     <title>{siteConfig.title}</title>
   </head>
 
-  <body class="page-fade-in">
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header />
 
-    <main>
+    <main id="main">
       <Hero />
       <About />
       <Projects />
-      <Publications />
       <Experience />
+      <Community />
+      <Publications />
       <Education />
+      <NextEvent />
       <Contact />
     </main>
 
     <Footer />
-    <ScrollReveal />
   </body>
 </html>
