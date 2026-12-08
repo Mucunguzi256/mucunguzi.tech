@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | mucunguzi.tech</title>
+<meta name="description" content="Small rooms, real products, good conversation. Weekends by the water, demo dinners and builder residencies, hosted by Mucunguzi Moses.">
+<link rel="canonical" href="https://mucunguzi.tech/events/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1213;
+    --card: #151A1C;
+    --line: #252C2F;
+    --dots: #3A4549;
+    --input-line: #38424A;
+    --btn-dark: #2A3236;
+    --fg: #F2F6F6;
+    --fg-2: #E5ECEC;
+    --fg-3: #C6D1D3;
+    --body: #B7C4C7;
+    --muted: #93A1A5;
+    --accent: #4ADE80;
+    --accent-soft: #86EFAC;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 10;
+    padding: 10px 14px; border-radius: 8px; background: #FFFFFF; color: var(--bg); font-weight: 500;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* Layout: 1152px content width, centered */
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .accent-word { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.07em; }
+
+  /* Nav */
+  .site-nav { border-bottom: 1px solid var(--line); }
+  .site-nav .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; color: var(--fg); }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    background-color: var(--accent);
+    background-image: radial-gradient(circle, var(--bg) 2px, transparent 2.3px);
+    background-size: 7px 7px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 14px; color: var(--fg-3); }
+  .nav-links a { padding: 6px 0; transition: color .15s ease; }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--fg); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 20px; border-radius: 8px; border: 0;
+    font-family: var(--sans); font-weight: 500; font-size: 15px; line-height: 1.5;
+    cursor: pointer; transition: background-color .15s ease, color .15s ease;
+  }
+  .btn-light { background: #FFFFFF; color: var(--bg); }
+  .btn-light:hover { background: #DDE5E5; }
+  .btn-dark { background: var(--btn-dark); color: var(--fg-2); }
+  .btn-dark:hover { background: #36414A; }
+  .btn-ghost { padding: 12px 8px; color: var(--fg-2); }
+  .btn-ghost:hover { color: var(--accent); }
+
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 6px; background: rgba(74,222,128,0.14); color: var(--accent-soft); font-size: 13px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+  .card { border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .label { font-weight: 500; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .section-title { font-weight: 500; font-size: 32px; letter-spacing: -0.01em; line-height: 1.2; color: var(--fg); }
+
+  /* Hero */
+  .hero .wrap { min-height: 560px; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 48px; padding-bottom: 48px; }
+  .hero-copy { max-width: 560px; display: flex; flex-direction: column; gap: 28px; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--accent); }
+  .hero h1 { font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; }
+  .hero-lede { font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .ascii {
+    margin: 0; flex-shrink: 1; min-width: 0; overflow: hidden;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1; letter-spacing: 0;
+    color: var(--accent); opacity: 0.85; white-space: pre;
+  }
+
+  /* Countdown strip */
+  .countdown-section { padding-bottom: 32px; }
+  .countdown-card { padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .countdown-info { display: flex; flex-direction: column; gap: 8px; }
+  .countdown-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .countdown-title h2 { font-weight: 500; font-size: 20px; }
+  .countdown-sub { font-size: 15px; color: var(--muted); }
+  .countdown { display: flex; align-items: flex-start; gap: 18px; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cd-num { font-family: var(--mono); font-weight: 500; font-size: 48px; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .cd-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .cd-sep { font-family: var(--mono); font-size: 40px; line-height: 1; color: var(--accent); }
+  .countdown-live { font-family: var(--mono); font-weight: 500; font-size: 28px; color: var(--accent); }
+
+  /* Next event */
+  .next-event { padding-bottom: 48px; }
+  .next-event .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .feature { display: flex; overflow: hidden; }
+  .feature-body { flex: 1; min-width: 0; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .feature-head { display: flex; flex-direction: column; gap: 14px; }
+  .event-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .feature h3 { font-weight: 500; font-size: 28px; line-height: 1.2; }
+  .feature-text { font-size: 16px; line-height: 1.6; color: var(--body); max-width: 640px; }
+  .feature-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+  .meta { display: flex; gap: 8px 28px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--fg-3); }
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .actions .btn-ghost { padding: 12px 18px; }
+  .feature-photo { position: relative; width: 360px; flex-shrink: 0; min-height: 240px; }
+  /* Dark placeholder until images/bunyonyi.jpg is added */
+  .photo-placeholder { background-color: #1A2124; }
+  .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+
+  /* Dotted dither band */
+  .dither { height: 56px; background-color: #0A2E17; background-image: radial-gradient(circle, #4ADE80 2.2px, transparent 2.5px); background-size: 12px 12px; opacity: 0.55; }
+
+  /* Sections */
+  .section { padding: 56px 0; }
+  .section + .section { padding-top: 0; }
+  .section .wrap { display: flex; flex-direction: column; gap: 24px; }
+  .venues-section { padding-top: 56px; }
+  .upcoming { padding-top: 24px !important; }
+  .chips { display: flex; gap: 16px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  .chip { padding: 14px 24px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 500; font-size: 16px; color: var(--fg); }
+  .chip-dotted { border: 2px dotted var(--dots); background: transparent; font-weight: 400; color: var(--muted); }
+
+  .event-list { display: flex; flex-direction: column; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .event-row { padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+  .event-row-info { display: flex; flex-direction: column; gap: 10px; }
+  .event-row h3 { font-weight: 500; font-size: 20px; line-height: 1.3; }
+  .event-row-sub { font-size: 14px; color: var(--muted); }
+  .event-row .actions { gap: 8px; }
+  .event-row .btn-ghost { padding: 10px 14px; font-size: 14px; }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .photo-slot { height: 220px; border-radius: 10px; border: 2px dotted var(--dots); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); text-align: center; padding: 8px; }
+
+  /* Newsletter */
+  .newsletter { padding-bottom: 64px !important; }
+  .newsletter-card { padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+  .newsletter-copy { display: flex; flex-direction: column; gap: 10px; }
+  .newsletter-copy h2 { font-weight: 500; font-size: 28px; line-height: 1.2; }
+  .newsletter-copy p { font-size: 15px; color: var(--muted); }
+  .newsletter-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .field {
+    box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--input-line);
+    background: transparent; color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  }
+  .field::placeholder { color: var(--muted); opacity: 1; }
+  .field:focus-visible { border-color: var(--accent); }
+  .field-name { width: 220px; }
+  .field-email { width: 260px; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); }
+  .site-footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-id { display: flex; flex-direction: column; gap: 8px; }
+  .footer-name { font-weight: 500; font-size: 15px; }
+  .footer-role { font-size: 14px; color: var(--muted); }
+  .footer-role a:hover { color: var(--fg); }
+  .social { display: flex; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 14px; color: var(--fg-3); }
+  .social a:hover { color: var(--fg); }
+
+  /* Tablet */
+  @media (max-width: 1100px) {
+    .ascii { font-size: 8px; }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap { min-height: 0; padding-top: 56px; padding-bottom: 56px; }
+    .ascii { display: none; }
+    .feature { flex-direction: column-reverse; }
+    .feature-photo { width: 100%; height: 220px; min-height: 0; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-slot { height: 160px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .site-nav .wrap { padding-top: 12px; padding-bottom: 12px; }
+    .nav-links { gap: 20px; width: 100%; }
+    .hero .wrap { padding-top: 40px; padding-bottom: 40px; }
+    .hero-copy { gap: 22px; }
+    .hero h1 { font-size: 38px; }
+    .hero-lede { font-size: 17px; }
+    .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+    .btn { width: 100%; }
+    .actions { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+    .event-row .actions { gap: 8px; }
+    .countdown-card { padding: 24px 20px; }
+    .countdown { width: 100%; justify-content: space-between; gap: 4px; }
+    .cd-num { font-size: 34px; }
+    .cd-sep { font-size: 28px; }
+    .cd-label { font-size: 11px; letter-spacing: 0.06em; }
+    .feature-body { padding: 24px 20px; }
+    .feature h3 { font-size: 24px; }
+    .section { padding: 40px 0; }
+    .section-title { font-size: 26px; }
+    .event-row { padding: 20px; }
+    .chips { gap: 10px; }
+    .chip { padding: 12px 18px; font-size: 15px; }
+    .photo-grid { gap: 12px; }
+    .photo-slot { height: 120px; }
+    .newsletter-card { padding: 24px 20px; }
+    .newsletter-form { width: 100%; flex-direction: column; align-items: stretch; }
+    .field-name, .field-email { width: 100%; }
+    .social { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Mucu Events</a>
+    <nav aria-label="Events">
+      <ul class="nav-links">
+        <li><a href="/events/" aria-current="page">Events</a></li>
+        <li><a href="#venues">Venues</a></li>
+        <li><a href="/">About</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Tech events · Africa</p>
+        <h1 id="hero-title">Building the <span class="accent-word">founder</span> community across Africa.</h1>
+        <p class="hero-lede">Small rooms, real products, good conversation. Weekends by the water, demo dinners and builder residencies, hosted by Mucunguzi Moses.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#">Join next event ↗</a>
+          <a class="btn btn-ghost" href="#">Builder Residency 2027 ↗</a>
+        </div>
+      </div>
+<pre class="ascii" aria-hidden="true">
+
+                                         +++#####+++
+                                       +#############+
+                                     ++###%%%%%%%%%###++
+                         :::         +###%%%%%%%%%%%###+
+                       ::---:        +###%%%%%%%%%%%###+
+=                     :--...-::      +###%%%%%%%%%%%###+      ==
++====                :-......--::  :::::::%%%%%%%%%##:::::====++
+=++++=====::::      :-.........--::-------:#########:--===++++==
++====+++++====::::::-............--.......-:#####++====+++====++
+=++++=====++++=====-.......................-::  ===++++===++++==
++====+++++====+++++====......###............====+++====+++====++
+=++++=====++++==###++++===###***###   ###===++++===++++===++++==
+-      -      ##***##-  ##*********###***## + + +-+ ### -      -
+=== -===  =-##*******#=  -==  ==- ##*******# +-+ +##***##=  -==
+ -      -      -      -      -      -     +-+ + ##*******#
+     -      -      -      -      -      -  + + + +    -      -
+::-  ::: -:::  :-:  :::- :::  -::  ::-  ::+ +:+:+ +-:  :::- :::
+      .      .      .      .      .      . + + +.+     .      .
+   .      .      .      .      .      .   + +.+ + + .      .
+.::  ::.  ::: .:::  :.:  :::. :::  .::  ::.+ +:+ +:::  :.:  :::.
+    .      .      .      .      .      .  + + + + +  .      .
+ .      .      .      .      .      .      + + + +.      .</pre>
+    </div>
+  </section>
+
+  <section class="countdown-section" aria-labelledby="residency-tickets">
+    <div class="wrap">
+      <div class="card countdown-card">
+        <div class="countdown-info">
+          <div class="countdown-title"><h2 id="residency-tickets">Builder Residency tickets</h2><span class="pill">June 2027</span></div>
+          <p class="countdown-sub">Tickets go live Friday, 11 December at 12pm EAT.</p>
+        </div>
+        <div id="countdown" class="countdown" role="timer" aria-label="Time until Builder Residency tickets go live">
+          <div class="cd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-label">Days</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-label">Hours</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><span class="cd-num" data-unit="minutes">00</span><span class="cd-label">Minutes</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><span class="cd-num" data-unit="seconds">00</span><span class="cd-label">Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-event" aria-labelledby="next-event-label">
+    <div class="wrap">
+      <h2 id="next-event-label" class="label">Next event</h2>
+      <article class="card feature">
+        <div class="feature-body">
+          <div class="feature-head">
+            <div class="event-title"><h3>Founder Weekend</h3><span class="pill">Lake Bunyonyi</span></div>
+            <p class="feature-text">Two days on the water with people building real products, then a Demo Night Dinner where each founder shows a live product. We only entertain products. Dinner starts at 7pm.</p>
+          </div>
+          <div class="feature-foot">
+            <ul class="meta">
+              <li><span aria-hidden="true">◉ </span>Safaris · Overland · Arcadia Lodges</li>
+              <li><span aria-hidden="true">▢ </span><span class="visually-hidden">Dates: </span>26–28.12.26</li>
+              <li>$30 Demo Dinner Pass</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-ghost" href="/events/founder-weekend/">Details<span class="visually-hidden"> about Founder Weekend</span></a>
+              <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a>
+            </div>
+          </div>
+        </div>
+        <!-- Replace this placeholder with the photo once /images/bunyonyi.jpg is added:
+             <div class="feature-photo"><img src="/images/bunyonyi.jpg" alt="Lake Bunyonyi"></div> -->
+        <div class="feature-photo photo-placeholder" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="dither" aria-hidden="true"></div>
+
+  <section id="venues" class="section venues-section" aria-labelledby="venues-title">
+    <div class="wrap">
+      <h2 id="venues-title" class="section-title">Venues</h2>
+      <ul class="chips">
+        <li class="chip">Safaris</li>
+        <li class="chip">Overland Resort</li>
+        <li class="chip">Arcadia Lodges</li>
+        <li class="chip chip-dotted">Host an event with us</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section upcoming" aria-labelledby="upcoming-title">
+    <div class="wrap">
+      <h2 id="upcoming-title" class="section-title">Upcoming events</h2>
+      <ul class="event-list">
+        <li class="card event-row">
+          <div class="event-row-info">
+            <div class="event-title"><h3>Founder Weekend</h3><span class="pill">Lake Bunyonyi</span></div>
+            <p class="event-row-sub">26–28 December 2026 · Safaris, Overland Resort and Arcadia Lodges</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-ghost" href="/events/founder-weekend/">Details<span class="visually-hidden"> about Founder Weekend</span></a>
+            <a class="btn btn-dark" href="#">RSVP<span class="visually-hidden"> to Founder Weekend</span> ↗</a>
+          </div>
+        </li>
+        <li class="card event-row">
+          <div class="event-row-info">
+            <div class="event-title"><h3>Builder Residency</h3><span class="pill">Dates to be announced</span></div>
+            <p class="event-row-sub">June 2027 · Before AFCON</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-ghost" href="#">Details<span class="visually-hidden"> about Builder Residency</span></a>
+            <a class="btn btn-dark" href="#">Get notified<span class="visually-hidden"> about Builder Residency</span> ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="photos-title">
+    <div class="wrap">
+      <h2 id="photos-title" class="section-title">Past event photos</h2>
+      <ul class="photo-grid">
+        <li class="photo-slot">Add event photo</li>
+        <li class="photo-slot">Add event photo</li>
+        <li class="photo-slot">Add event photo</li>
+        <li class="photo-slot">Add event photo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="past-title">
+    <div class="wrap">
+      <h2 id="past-title" class="section-title">Past events</h2>
+      <ul class="event-list">
+        <li class="card event-row">
+          <div class="event-row-info">
+            <div class="event-title"><h3>n8n Meetup Kampala #1</h3><span class="pill">Kampala</span></div>
+            <p class="event-row-sub">17 October 2026 · Workflow automation meetup</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-ghost" href="#">Details<span class="visually-hidden"> about n8n Meetup Kampala #1</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="newsletter" class="section newsletter" aria-labelledby="newsletter-title">
+    <div class="wrap">
+      <div class="card newsletter-card">
+        <div class="newsletter-copy">
+          <h2 id="newsletter-title">Stay in the <span class="accent-word">loop</span></h2>
+          <p>One email when an event opens. Nothing else.</p>
+        </div>
+        <!-- TODO: newsletter sign-up action is not connected yet (see PR "Still needed"). -->
+        <form class="newsletter-form" action="#" id="newsletter-form">
+          <label class="visually-hidden" for="nl-name">Your name</label>
+          <input class="field field-name" id="nl-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          <label class="visually-hidden" for="nl-email">Your email</label>
+          <input class="field field-email" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+          <button class="btn btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-id">
+      <p class="footer-name">Mucunguzi Moses</p>
+      <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
+    </div>
+    <ul class="social">
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">X</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // When Builder Residency tickets go live (East Africa Time). Change here if the time moves.
+  const TICKETS_LIVE_AT = '2026-12-11T12:00:00+03:00';
+
+  (function () {
+    const target = new Date(TICKETS_LIVE_AT).getTime();
+    const box = document.getElementById('countdown');
+    if (!box) return;
+    const els = {};
+    box.querySelectorAll('[data-unit]').forEach(function (el) { els[el.dataset.unit] = el; });
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    let timer;
+
+    function tick() {
+      const left = target - Date.now();
+      if (left <= 0) {
+        clearInterval(timer);
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+        box.innerHTML = '<p class="countdown-live">Tickets are live.</p>';
+        return;
+      }
+      const s = Math.floor(left / 1000);
+      els.days.textContent = pad(Math.floor(s / 86400));
+      els.hours.textContent = pad(Math.floor(s % 86400 / 3600));
+      els.minutes.textContent = pad(Math.floor(s % 3600 / 60));
+      els.seconds.textContent = pad(s % 60);
+    }
+
+    tick();
+    timer = setInterval(tick, 1000);
+  })();
+
+  // Newsletter: no sign-up service is connected yet, so don't submit anywhere.
+  document.getElementById('newsletter-form').addEventListener('submit', function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
