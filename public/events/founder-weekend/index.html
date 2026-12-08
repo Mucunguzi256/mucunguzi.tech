@@ -128,7 +128,10 @@
   .btn-rsvp:hover { background: #DDE5E5; }
   .where { display: flex; flex-direction: column; gap: 14px; font-size: 15px; color: var(--fg-3); }
   .where ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .host { display: flex; flex-direction: column; gap: 6px; }
+  .host { display: flex; flex-direction: column; gap: 14px; }
+  .avatar { border-radius: 50%; border: 2px solid #4ADE80; object-fit: cover; object-position: 50% 22%; flex-shrink: 0; }
+  .host-row { display: flex; align-items: center; gap: 16px; }
+  .host-text { display: flex; flex-direction: column; gap: 6px; }
   .host-name { font-weight: 500; font-size: 17px; }
   .host-role { font-size: 14px; color: var(--muted); }
 
@@ -262,8 +265,13 @@
 
         <section class="card host" aria-labelledby="host-title">
           <h2 id="host-title" class="label">Hosted by</h2>
-          <p class="host-name">Mucunguzi Moses</p>
-          <p class="host-role">Founder &amp; Youth Leader</p>
+          <div class="host-row">
+            <img class="avatar" src="/images/mucu.jpg" alt="Photo of Mucunguzi Moses" width="64" height="64">
+            <div class="host-text">
+              <p class="host-name">Mucunguzi Moses</p>
+              <p class="host-role">Founder &amp; Youth Leader</p>
+            </div>
+          </div>
         </section>
       </aside>
     </div>

@@ -186,6 +186,8 @@
   /* Footer */
   .site-footer { border-top: 1px solid var(--line); }
   .site-footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-person { display: flex; align-items: center; gap: 14px; }
+  .avatar { border-radius: 50%; border: 2px solid #4ADE80; object-fit: cover; object-position: 50% 22%; flex-shrink: 0; }
   .footer-id { display: flex; flex-direction: column; gap: 8px; }
   .footer-name { font-weight: 500; font-size: 15px; }
   .footer-role { font-size: 14px; color: var(--muted); }
@@ -435,9 +437,12 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-id">
-      <p class="footer-name">Mucunguzi Moses</p>
-      <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
+    <div class="footer-person">
+      <img class="avatar" src="/images/mucu.jpg" alt="Photo of Mucunguzi Moses" width="48" height="48" loading="lazy">
+      <div class="footer-id">
+        <p class="footer-name">Mucunguzi Moses</p>
+        <p class="footer-role">Founder &amp; Youth Leader · <a href="/">mucunguzi.tech</a></p>
+      </div>
     </div>
     <ul class="social">
       <li><a href="#">LinkedIn</a></li>
